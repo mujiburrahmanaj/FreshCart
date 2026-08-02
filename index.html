@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FreshCart Super Value Deals</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <style>
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f8f9fa;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .text-fc-green {
+            color: #2b7a3a;
+        }
+        .bg-fc-green {
+            background-color: #2b7a3a;
+        }
+        .bg-fc-dark {
+            background-color: #1e2a3a;
+        }
+        .btn-fc-green {
+            background-color: #2b7a3a;
+            color: #fff;
+            border: none;
+            transition: 0.2s;
+        }
+        .btn-fc-green:hover {
+            background-color: #1f5e2b;
+            color: #fff;
+        }
+        .btn-outline-fc-green {
+            border: 1px solid #2b7a3a;
+            color: #2b7a3a;
+            background: transparent;
+        }
+        .btn-outline-fc-green:hover {
+            background: #2b7a3a;
+            color: #fff;
+        }
+        .badge-get100 {
+            background: #ff6b35;
+            color: #fff;
+            border-radius: 30px;
+            padding: 6px 18px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: none;
+            transition: 0.2s;
+        }
+        .badge-get100:hover {
+            background: #e55a2b;
+            color: #fff;
+        }
+
+        .top-bar {
+            background: #1e2a3a;
+            color: #adb5bd;
+            font-size: 0.8rem;
+            padding: 6px 0;
+        }
+        .top-bar .dropdown-toggle {
+            color: #adb5bd;
+        }
+        .top-bar .dropdown-toggle:hover {
+            color: #fff;
+        }
+        .top-bar .dropdown-menu {
+            border-radius: 10px;
+            font-size: 0.85rem;
+            min-width: 80px;
+        }
+        .header-main {
+            background: #fff;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .header-main .logo {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #1e2a3a;
+        }
+        .header-main .logo i {
+            color: #2b7a3a;
+        }
+        .search-wrap {
+            position: relative;
+            max-width: 480px;
+            width: 100%;
+        }
+        .search-wrap .form-control {
+            border-radius: 30px;
+            padding-left: 20px;
+            border: 1px solid #ced4da;
+        }
+        .search-wrap .btn-search {
+            position: absolute;
+            right: 4px;
+            top: 4px;
+            border-radius: 30px;
+            background: #2b7a3a;
+            color: #fff;
+            border: none;
+            padding: 6px 20px;
+        }
+        .search-wrap .btn-search:hover {
+            background: #1f5e2b;
+        }
+        .cart-icon {
+            font-size: 1.5rem;
+            color: #1e2a3a;
+            position: relative;
+            cursor: pointer;
+        }
+        .cart-icon .badge {
+            position: absolute;
+            top: -10px;
+            right: -12px;
+            font-size: 0.65rem;
+            background: #ff6b35;
+            border-radius: 50%;
+            padding: 4px 7px;
+        }
+
+        .navbar-main {
+            background: #fff;
+            border-bottom: 1px solid #e9ecef;
+            padding: 6px 0;
+        }
+        .navbar-main .nav-link {
+            color: #1e2a3a;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 10px 16px;
+        }
+        .navbar-main .nav-link:hover,
+        .navbar-main .nav-link.active {
+            color: #2b7a3a;
+        }
+        .navbar-main .dropdown-menu {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+            padding: 8px 0;
+        }
+        .navbar-main .dropdown-item {
+            padding: 8px 24px;
+            font-size: 0.9rem;
+        }
+        .navbar-main .dropdown-item:hover {
+            background: #e8f5e9;
+            color: #2b7a3a;
+        }
+        .navbar-main .dropdown-item i {
+            margin-right: 8px;
+            color: #2b7a3a;
+        }
+
+        .shipping-banner {
+            background: #2b7a3a;
+            color: #fff;
+            padding: 10px 0;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        .shipping-banner strong {
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-weight: 700;
+            color: #1e2a3a;
+            position: relative;
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #2b7a3a;
+            border-radius: 4px;
+        }
+        .section-title.text-center::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .category-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px 12px;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            border: 1px solid #f0f0f0;
+            cursor: default;
+        }
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+        .category-card .icon {
+            font-size: 2.2rem;
+            color: #2b7a3a;
+            margin-bottom: 8px;
+        }
+        .category-card h6 {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f0f0f0;
+            transition: 0.3s;
+            height: 100%;
+        }
+        .product-card:hover {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+        .product-card .product-img {
+            width: 100%;
+            height: 140px;
+            object-fit: contain;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+        .product-card .stars {
+            color: #f5b342;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+        }
+        .product-card .old-price {
+            text-decoration: line-through;
+            color: #adb5bd;
+            font-size: 0.85rem;
+            margin-right: 8px;
+        }
+        .product-card .price {
+            font-weight: 700;
+            color: #1e2a3a;
+            font-size: 1.1rem;
+        }
+        .product-card .badge-soldout {
+            background: #dc3545;
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 3px 10px;
+            border-radius: 30px;
+        }
+        .product-card .badge-sale {
+            background: #ff6b35;
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 3px 10px;
+            border-radius: 30px;
+        }
+
+        .footer {
+            background: #1e2a3a;
+            color: #ced4da;
+            padding: 40px 0 20px;
+        }
+        .footer h6 {
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .footer a {
+            color: #adb5bd;
+            font-size: 0.85rem;
+            display: block;
+            padding: 4px 0;
+        }
+        .footer a:hover {
+            color: #fff;
+        }
+        .footer .payment-icons i {
+            font-size: 2rem;
+            margin-right: 12px;
+            color: #adb5bd;
+        }
+        .footer .app-badge img {
+            height: 36px;
+        }
+
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: #2b7a3a;
+        }
+        .accordion-button:not(.collapsed) {
+            background: #e8f5e9;
+            color: #2b7a3a;
+        }
+
+        .toast-container {
+            z-index: 9999;
+        }
+
+        .offcanvas-cart-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .offcanvas-cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 4px;
+        }
+
+        .carousel-item img {
+            height: 280px;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+        .carousel-indicators button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+        }
+        .carousel-indicators .active {
+            background: #2b7a3a;
+        }
+
+        .product-detail-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .product-detail-overlay.active {
+            display: flex;
+        }
+        .product-detail-modal {
+            background: #fff;
+            border-radius: 24px;
+            max-width: 700px;
+            width: 100%;
+            padding: 30px;
+            position: relative;
+            animation: slideUp 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .product-detail-modal .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 1.8rem;
+            border: none;
+            background: none;
+            color: #6c757d;
+            cursor: pointer;
+        }
+        .product-detail-modal .close-btn:hover {
+            color: #1e2a3a;
+        }
+        .product-detail-modal .detail-img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .search-wrap {
+                max-width: 100%;
+                margin-top: 8px;
+            }
+            .header-main .logo {
+                font-size: 1.3rem;
+            }
+            .carousel-item img {
+                height: 180px;
+            }
+            .product-detail-modal {
+                padding: 20px;
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span>Super Value Deals — Save the coupons</span>
+            <div class="d-flex align-items-center gap-3">
+                <span class="text-fc-green">English</span>
+                <div class="dropdown">
+                    <button class="btn btn-link dropdown-toggle p-0 text-white-50" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-globe2 me-1"></i> LANG
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#">English</a></li>
+                        <li><a class="dropdown-item" href="#">Tamil</a></li>
+                        <li><a class="dropdown-item" href="#">Hindi</a></li>
+                    </ul>
+                </div>
+                <a href="#" class="badge-get100"><i class="bi bi-gift"></i> Get 100</a>
+            </div>
+        </div>
+    </div>
+
+    <header class="header-main">
+        <div class="container">
+            <div class="row align-items-center gy-2">
+                <div class="col-md-3 col-6">
+                    <a href="#" class="logo"><i class="bi bi-basket2-fill"></i> FreshCart</a>
+                </div>
+                <div class="col-md-6 col-12 order-md-0 order-3">
+                    <div class="search-wrap mx-auto">
+                        <input class="form-control" type="search" placeholder="Search products..." />
+                        <button class="btn-search"><i class="bi bi-search"></i></button>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 d-flex justify-content-end align-items-center gap-3">
+                    <a href="#" class="text-dark d-none d-md-block"><i class="bi bi-person fs-5"></i></a>
+                    <div class="cart-icon" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+                        <i class="bi bi-cart3"></i>
+                        <span class="badge" id="cartBadge">3</span>
+                    </div>
+                    <a href="#" class="badge-get100 d-none d-md-inline-flex"><i class="bi bi-gift"></i> 100</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar-main navbar navbar-expand-lg">
+        <div class="container">
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <!-- Home -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="homeDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Home</a>
+                        <ul class="dropdown-menu" aria-labelledby="homeDropdown">
+                            <li><a class="dropdown-item" href="#">Homepage 1</a></li>
+                            <li><a class="dropdown-item" href="#">Homepage 2</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" id="shopDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-shop"></i> Shop
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="shopDropdown">
+                            <!-- Each item now has a data-target attribute to open the detail overlay -->
+                            <li><a class="dropdown-item shop-link" href="#" data-product="banana" data-name="Fresh Banana" data-price="50.00" data-img="./images/banana.jpg"><i class="bi bi-cup-hot"></i> Banana</a></li>
+                            <li><a class="dropdown-item shop-link" href="#" data-product="beetroot" data-name="Beetroot" data-price="18.00" data-img="./images/beetroot.jpg"><i class="bi bi-flower1"></i> Beetroot</a></li>
+                            <li><a class="dropdown-item shop-link" href="#" data-product="yogurt" data-name="Blueberry Greek Yogurt" data-price="33.00" data-img="./images/yogurt.jpg"><i class="bi bi-droplet"></i> Yogurt</a></li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-grid"></i> All Products</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link" href="#">Store</a></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="megaDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="true">Menu</a>
+                        <ul class="dropdown-menu" aria-labelledby="megaDropdown" style="min-width:300px;">
+                            <div class="row p-3">
+                                <div class="col-6">
+                                    <h6 class="fw-bold">Fruits</h6>
+                                    <a class="dropdown-item" href="#">Apple</a>
+                                    <a class="dropdown-item" href="#">Banana</a>
+                                    <a class="dropdown-item" href="#">Orange</a>
+                                </div>
+                                <div class="col-6">
+                                    <h6 class="fw-bold">Vegetables</h6>
+                                    <a class="dropdown-item" href="#">Beetroot</a>
+                                    <a class="dropdown-item" href="#">Carrot</a>
+                                    <a class="dropdown-item" href="#">Spinach</a>
+                                </div>
+                            </div>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="pagesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Pages</a>
+                        <ul class="dropdown-menu" aria-labelledby="pagesDropdown">
+                            <li><a class="dropdown-item" href="#">About</a></li>
+                            <li><a class="dropdown-item" href="#">Contact</a></li>
+                            <li><a class="dropdown-item" href="#">FAQ</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="accountDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Account</a>
+                        <ul class="dropdown-menu" aria-labelledby="accountDropdown">
+                            <li><a class="dropdown-item" href="#">Login</a></li>
+                            <li><a class="dropdown-item" href="#">Register</a></li>
+                            <li><a class="dropdown-item" href="#">Profile</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link" href="#">Docs</a></li>
+
+                </ul>
+                <a href="#" class="badge-get100 d-lg-none"><i class="bi bi-gift"></i> Get $100</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="shipping-banner">
+        <div class="container">
+            <i class="bi bi-truck me-2"></i>
+            <strong>FREE SHIPPING</strong> – orders over 100 &bull; First-time customers only, after promotions and discounts are applied.
+        </div>
+    </div>
+    <section class="py-4">
+        <div class="container">
+            <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+                    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+                </div>
+                <div class="carousel-inner rounded-4 overflow-hidden">
+                    <div class="carousel-item active">
+                        <img src="https://placehold.co/1200x400/2b7a3a/fff?text=Fresh+Vegetables+%26+Fruits" class="d-block w-100" alt="Fresh produce" />
+                        <div class="carousel-caption d-none d-md-block text-start">
+                            <p>Get up to 70% off</p>
+                            <a href="#" class="btn btn-light btn-sm">Shop Now</a>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://placehold.co/1200x400/1e2a3a/fff?text=Daily+Best+Sells" class="d-block w-100" alt="Daily best sells" />
+                        <div class="carousel-caption d-none d-md-block text-start">
+                            <h3></h3>
+                            <p>Daily best sells</p>
+                            <a href="#" class="btn btn-light btn-sm">Shop Now</a>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://placehold.co/1200x400/ff6b35/fff?text=Get+%24100+Coupon" class="d-block w-100" alt="Get $100 coupon" />
+                        <div class="carousel-caption d-none d-md-block text-start">
+                            <h3></h3>
+                            <p>Get 100 coupon for first Time order</p>
+                            <a href="#" class="btn btn-light btn-sm">Claim Now</a>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-4">
+        <div class="container">
+            <h2 class="section-title">Featured Categories</h2>
+            <div class="row g-3">
+                <div class="col-lg-2 col-md-3 col-4"><div class="category-card"><div class="icon">R-<i class="bi bi-cup-hot"></i></div><h6>Bakery &amp; Biscuits</h6></div></div>
+                <div class="col-lg-2 col-md-3 col-4"><div class="category-card"><div class="icon">A-<i class="bi bi-clock-history"></i></div><h6>Instant Food</h6></div></div>
+                <div class="col-lg-2 col-md-3 col-4"><div class="category-card"><div class="icon">H-<i class="bi bi-cup-straw"></i></div><h6>Tea, Coffee &amp; Drinks</h6></div></div>
+                <div class="col-lg-2 col-md-3 col-4"><div class="category-card"><div class="icon">M-<i class="bi bi-basket"></i></div><h6>Atta, Rice &amp; Dal</h6></div></div>
+                <div class="col-lg-2 col-md-3 col-4"><div class="category-card"><div class="icon">A-<i class="bi bi-gift"></i></div><h6>Gift Card</h6></div></div>
+                <div class="col-lg-2 col-md-3 col-4"><div class="category-card"><div class="icon">N-<i class="bi bi-droplet"></i></div><h6>Chicken, Meat &amp; Fish</h6></div></div>
+            </div>
+            <div class="row mt-4 g-3">
+                <div class="col-md-6">
+                    <div class="p-4 rounded-4 bg-light-green d-flex justify-content-between align-items-center" style="background:#e8f5e9;">
+                        <div>
+                            <h5 class="fw-bold">Fruits &amp; Vegetables</h5>
+                            <p class="text-fc-green">Get Upto 30% off</p>
+                            <a href="#" class="btn btn-fc-green btn-sm">Shop Now</a>
+                        </div>
+                        <i class="bi bi-apple fs-1 text-fc-green"></i>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-4 rounded-4 d-flex justify-content-between align-items-center" style="background:#e8f5e9;">
+                        <div>
+                            <h5 class="fw-bold">Freshly Baked Buns</h5>
+                            <p class="text-fc-green">Get Upto 25% off</p>
+                            <a href="#" class="btn btn-fc-green btn-sm">Shop Now</a>
+                        </div>
+                        <i class="bi bi-bread fs-1 text-fc-green"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-4">
+        <div class="container">
+            <h2 class="section-title">Popular Products</h2>
+            <div class="row g-3">
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <img src="./images/banana.jpg" class="product-img" alt="Fresh Banana" onerror="this.src='https://placehold.co/200x200/2b7a3a/fff?text=Banana'" />
+                        <h6 class="fw-bold">Fresh Banana</h6>
+                        <div class="stars">★★★★★ <span class="text-muted fs-6">(1)</span></div>
+                        <div class="price">1 Kg — 50.00 (INR)</div>
+                        <button class="btn btn-fc-green w-100 mt-2 add-to-cart-btn" data-product="Fresh Banana" data-price="50.00">Add to cart</button>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <img src="./images/beetroot.jpg" class="product-img" alt="Beetroot" onerror="this.src='https://placehold.co/200x200/2b7a3a/fff?text=Beetroot'" />
+                        <h6 class="fw-bold">Beetroot</h6>
+                        <div class="stars">★★★★★ <span class="text-muted fs-6">(2)</span></div>
+                        <div class="price">1 Kg — 18.00 (INR)</div>
+                        <button class="btn btn-fc-green w-100 mt-2 add-to-cart-btn" data-product="Beetroot" data-price="18.00">Add to cart</button>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <img src="./images/popcorn.jpg" class="product-img" alt="Salted Instant Popcorn" onerror="this.src='https://placehold.co/200x200/2b7a3a/fff?text=Popcorn'" />
+                        <h6 class="fw-bold">Salted Instant Popcorn</h6>
+                        <div class="stars">★★★★★ <span class="text-muted fs-6">(3)</span></div>
+                        <div class="price">1 mini box — 80.00 (INR)</div>
+                        <button class="btn btn-fc-green w-100 mt-2 add-to-cart-btn" data-product="Salted Instant Popcorn" data-price="80.00">Add to cart</button>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <img src="./images/yogurt.jpg" class="product-img" alt="Blueberry Greek Yogurt" onerror="this.src='https://placehold.co/200x200/2b7a3a/fff?text=Yogurt'" />
+                        <h6 class="fw-bold">Blueberry Greek Yogurt</h6>
+                        <div class="stars">★★★★★ <span class="text-muted fs-6">(4)</span></div>
+                        <div class="price">1/2 Kg — 33.00 (INR)</div>
+                        <button class="btn btn-fc-green w-100 mt-2 add-to-cart-btn" data-product="Blueberry Greek Yogurt" data-price="33.00">Add to cart</button>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <img src="./images/ice cream.jpg" class="product-img" alt="Cone ice cream" onerror="this.src='https://placehold.co/200x200/2b7a3a/fff?text=Ice+Cream'" />
+                        <h6 class="fw-bold">Cone Ice Cream</h6>
+                        <div class="stars">★★★★★ <span class="text-muted fs-6">(5)</span></div>
+                        <div class="price">30.00 (INR)</div>
+                        <button class="btn btn-fc-green w-100 mt-2 add-to-cart-btn" data-product="Cone Ice Cream" data-price="30.00">Add to cart</button>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <img src="./images/jimjam.jpg" class="product-img" alt="Jimjam biscuits" onerror="this.src='https://placehold.co/200x200/2b7a3a/fff?text=Jimjam'" />
+                        <h6 class="fw-bold">Jimjam Biscuits</h6>
+                        <div class="stars">★★★★★ <span class="text-muted fs-6">(6)</span></div>
+                        <div class="price">10.00 (INR)</div>
+                        <button class="btn btn-fc-green w-100 mt-2 add-to-cart-btn" data-product="Jimjam Biscuits" data-price="10.00">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-4">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <h2 class="section-title">Daily Best Sells</h2>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="product-card">
+                                <span class="badge-sale">Sale</span>
+                                <img src="./images/coffee beans.jpg" class="product-img" alt="100% Organic Coffee Beans" onerror="this.src='https://placehold.co/200x200/2b7a3a/fff?text=Coffee'" />
+                                <h6 class="fw-bold">100% Organic Coffee Beans</h6>
+                                <div class="stars">★★★★★ <span class="text-muted fs-6">(1)</span></div>
+                                <div><span class="old-price">25.00</span><span class="price">18.00</span></div>
+                                <button class="btn btn-outline-fc-green w-100 mt-2 add-to-cart-btn" data-product="Organic Coffee Beans" data-price="18.00">+ Add to cart</button>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="product-card">
+                                <span class="badge-soldout">Sold Out</span>
+                                <img src="./images/apple.jpg" class="product-img" alt="Fresh Apple" onerror="this.src='https://placehold.co/200x200/2b7a3a/fff?text=Apple'" />
+                                <h6 class="fw-bold">Fresh Apple</h6>
+                                <div class="stars">★★★★★ <span class="text-muted fs-6">(1)</span></div>
+                                <div class="price">240.00 (INR)</div>
+                                <button class="btn btn-secondary w-100 mt-2" disabled>+ Choose options</button>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="product-card">
+                                <span class="badge-sale">Sale</span>
+                                <img src="./images/juice.jpg" class="product-img" alt="Fresh juice" onerror="this.src='https://placehold.co/200x200/2b7a3a/fff?text=Juice'" />
+                                <h6 class="fw-bold">Fresh Juice</h6>
+                                <div class="stars">★★★★★ <span class="text-muted fs-6">(2)</span></div>
+                                <div class="price">45.00 (INR)</div>
+                                <button class="btn btn-fc-green w-100 mt-2 add-to-cart-btn" data-product="Fresh Juice" data-price="45.00">+ Add to cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <h2 class="section-title">Product Details</h2>
+                    <div class="accordion" id="productAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true">
+                                    <i class="bi bi-box-seam me-2"></i> Shipping Info
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#productAccordion">
+                                <div class="accordion-body">Free shipping on orders over $100. First-time customers only.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                    <i class="bi bi-arrow-repeat me-2"></i> Returns
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#productAccordion">
+                                <div class="accordion-body">30-day return policy. Items must be unused and in original packaging.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                    <i class="bi bi-tag me-2"></i> Promotions
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#productAccordion">
+                                <div class="accordion-body">Use coupon <strong>FRESH100</strong> to get $100 off on your first order.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <h6>Categories</h6>
+                    <a href="#">Vegetables &amp; Fruits</a>
+                    <a href="#">Breakfast &amp; instant food</a>
+                    <a href="#">Bakery &amp; Biscuits</a>
+                    <a href="#">Atta, rice &amp; dal</a>
+                    <a href="#">Sauces &amp; spreads</a>
+                    <a href="#">Organic &amp; gourmet</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6>Get to know us</h6>
+                    <a href="#">Dairy, bread &amp; eggs</a>
+                    <a href="#">Cold drinks &amp; juices</a>
+                    <a href="#">Tea, coffee &amp; drinks</a>
+                    <a href="#">Masala, oil &amp; more</a>
+                    <a href="#">Chicken, meat &amp; fish</a>
+                    <a href="#">Paan corner</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6>For Consumers</h6>
+                    <a href="#">Payments</a>
+                    <a href="#">Shipping</a>
+                    <a href="#">Product Returns</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Shop Checkout</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6>Contact</h6>
+                    <a href="#">Careers</a>
+                    <a href="#">About Us</a>
+                    <a href="#">Email : mujiburrahmanaj@gmail.com</a>
+                    <a href="#"> Call  :  9677312884</a>
+                    <a href="#" class="badge-get100 mt-2 d-inline-flex"><i class="bi bi-gift"></i> Get 100</a>
+                </div>
+            </div>
+            <hr class="border-secondary" />
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <span class="text-white-50">Payment Methods</span>
+                    <div class="payment-icons mt-2">
+                        <i class="bi bi-credit-card-2-front"></i>
+                        <i class="bi bi-paypal"></i>
+                        <i class="bi bi-amazon"></i>
+                        <i class="bi bi-google-play"></i>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <span class="text-fc-green me-3">RAHMAN</span>
+                    <a href="#" class="btn btn-outline-light btn-sm"><i class="bi bi-apple"></i> App Store</a>
+                    <a href="#" class="btn btn-outline-light btn-sm"><i class="bi bi-google-play"></i> Google Play</a>
+                </div>
+            </div>
+            <div class="text-center text-white-50 mt-3 small">&copy; 2026 FreshCart. All rights reserved.</div>
+        </div>
+    </footer>
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="cartOffcanvasLabel"><i class="bi bi-cart3 me-2"></i>Your Cart</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="cartItems">
+                <div class="offcanvas-cart-item" data-item="banana">
+                    <img src="./images/banana.jpg" alt="Banana" onerror="this.src='https://placehold.co/60x60/2b7a3a/fff?text=Banana'" />
+                    <div><strong>Fresh Banana</strong><br /><span class="text-fc-green">50.00 (INR)</span></div>
+                    <button class="btn btn-sm btn-outline-danger ms-auto remove-item">✕</button>
+                </div>
+                <div class="offcanvas-cart-item" data-item="apple">
+                    <img src="./images/apple.jpg" alt="Apple" onerror="this.src='https://placehold.co/60x60/2b7a3a/fff?text=Apple'" />
+                    <div><strong>Fresh Apple</strong><br /><span class="text-fc-green">240.00 (INR)</span></div>
+                    <button class="btn btn-sm btn-outline-danger ms-auto remove-item">✕</button>
+                </div>
+                <div class="offcanvas-cart-item" data-item="beetroot">
+                    <img src="./images/beetroot.jpg" alt="Beetroot" onerror="this.src='https://placehold.co/60x60/2b7a3a/fff?text=Beetroot'" />
+                    <div><strong>Fresh Beetroot</strong><br /><span class="text-fc-green">18.00 (INR)</span></div>
+                    <button class="btn btn-sm btn-outline-danger ms-auto remove-item">✕</button>
+                </div>
+            </div>
+            <hr />
+            <div class="d-flex justify-content-between fw-bold">
+                <span>Total</span>
+                <span id="cartTotal">308.00 (INR)</span>
+            </div>
+            <button class="btn btn-fc-green w-100 mt-3">Proceed to Checkout</button>
+            <p class="text-muted small mt-2 text-center">Free shipping on orders over $100</p>
+        </div>
+    </div>
+    <div class="product-detail-overlay" id="productDetailOverlay">
+        <div class="product-detail-modal">
+            <button class="close-btn" id="closeDetailBtn">&times;</button>
+            <div class="row">
+                <div class="col-md-5">
+                    <img src="" alt="Product" class="detail-img" id="detailImg" />
+                </div>
+                <div class="col-md-7">
+                    <h2 id="detailName" class="fw-bold">Product Name</h2>
+                    <div class="stars mb-2">★★★★★ <span class="text-muted fs-6">(4.9)</span></div>
+                    <p class="fs-3 fw-bold text-fc-green" id="detailPrice">0.00 (INR)</p>
+                    <p class="text-muted">Fresh &amp; premium quality product sourced directly from farms.</p>
+                    <div class="d-flex gap-2 mt-3">
+                        <button class="btn btn-fc-green px-4 add-to-cart-btn" id="detailAddToCart" data-product="" data-price="">Add to Cart</button>
+                        <button class="btn btn-outline-secondary px-4" id="closeDetailBtn2">Close</button>
+                    </div>
+                    <p class="mt-3 small text-muted"><i class="bi bi-truck me-1"></i> Free shipping on orders over 100</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast align-items-center text-white bg-fc-green border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="bi bi-check-circle me-2"></i> <span id="toastMessage">Added to cart!</span>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+    </script>
+    <script>
+        (function() {
+            'use strict';
+            const toastEl = document.getElementById('liveToast');
+            const toastMessage = document.getElementById('toastMessage');
+            const toast = new bootstrap.Toast(toastEl, { delay: 2000 });
+            const cartBadge = document.getElementById('cartBadge');
+
+            
+            function updateCartTotal() {
+                const items = document.querySelectorAll('.offcanvas-cart-item');
+                let total = 0;
+                items.forEach(item => {
+                    const priceText = item.querySelector('.text-fc-green')?.textContent || '0';
+                    const price = parseFloat(priceText.replace(/[^0-9.]/g, '')) || 0;
+                    total += price;
+                });
+                const totalEl = document.getElementById('cartTotal');
+                if (totalEl) totalEl.textContent = total.toFixed(2) + ' (INR)';
+                if (cartBadge) cartBadge.textContent = items.length;
+            }
+
+            function addToCart(product, price, imgSrc) {
+                const cartItems = document.getElementById('cartItems');
+                if (!cartItems) return;
+
+                const existing = cartItems.querySelector(`[data-item="${product.toLowerCase().replace(/\s/g, '')}"]`);
+                if (existing) {
+                    toastMessage.textContent = `${product} is already in your cart!`;
+                    toast.show();
+                    return;
+                }
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'offcanvas-cart-item';
+                itemDiv.setAttribute('data-item', product.toLowerCase().replace(/\s/g, ''));
+
+                const imgUrl = imgSrc || 'https://placehold.co/60x60/2b7a3a/fff?text=' + encodeURIComponent(product);
+
+                itemDiv.innerHTML = `
+                            <img src="${imgUrl}" alt="${product}" onerror="this.src='https://placehold.co/60x60/2b7a3a/fff?text=${encodeURIComponent(product)}'" />
+                            <div><strong>${product}</strong><br /><span class="text-fc-green">${price} (INR)</span></div>
+                            <button class="btn btn-sm btn-outline-danger ms-auto remove-item">✕</button>
+                        `;
+
+                cartItems.appendChild(itemDiv);
+                itemDiv.querySelector('.remove-item').addEventListener('click', function() {
+                    const item = this.closest('.offcanvas-cart-item');
+                    if (item) {
+                        item.remove();
+                        updateCartTotal();
+                        // update badge
+                        if (cartBadge) {
+                            let count = parseInt(cartBadge.textContent) || 0;
+                            if (count > 0) cartBadge.textContent = count - 1;
+                        }
+                    }
+                });
+
+                updateCartTotal();
+                if (cartBadge) {
+                    let count = parseInt(cartBadge.textContent) || 0;
+                    cartBadge.textContent = count + 1;
+                }
+
+                toastMessage.textContent = `${product} (${price} INR) added to cart!`;
+                toast.show();
+            }
+            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const product = this.dataset.product || 'Product';
+                    const price = this.dataset.price || '0';
+                    // try to find an image in the same card
+                    const card = this.closest('.product-card');
+                    let imgSrc = '';
+                    if (card) {
+                        const img = card.querySelector('.product-img');
+                        if (img) imgSrc = img.src;
+                    }
+                    addToCart(product, price, imgSrc);
+                });
+            });
+
+            document.querySelectorAll('.remove-item').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const item = this.closest('.offcanvas-cart-item');
+                    if (item) {
+                        item.remove();
+                        updateCartTotal();
+                        if (cartBadge) {
+                            let count = parseInt(cartBadge.textContent) || 0;
+                            if (count > 0) cartBadge.textContent = count - 1;
+                        }
+                    }
+                });
+            });
+
+            const overlay = document.getElementById('productDetailOverlay');
+            const closeBtn = document.getElementById('closeDetailBtn');
+            const closeBtn2 = document.getElementById('closeDetailBtn2');
+            const detailImg = document.getElementById('detailImg');
+            const detailName = document.getElementById('detailName');
+            const detailPrice = document.getElementById('detailPrice');
+            const detailAddToCart = document.getElementById('detailAddToCart');
+
+            function openProductDetail(name, price, imgSrc) {
+                detailName.textContent = name;
+                detailPrice.textContent = price + ' (INR)';
+                detailImg.src = imgSrc || 'https://placehold.co/300x300/2b7a3a/fff?text=' + encodeURIComponent(name);
+                detailImg.alt = name;
+                detailAddToCart.dataset.product = name;
+                detailAddToCart.dataset.price = price;
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeProductDetail() {
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            if (closeBtn) closeBtn.addEventListener('click', closeProductDetail);
+            if (closeBtn2) closeBtn2.addEventListener('click', closeProductDetail);
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) closeProductDetail();
+            });
+            document.querySelectorAll('.shop-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const name = this.dataset.name || 'Product';
+                    const price = this.dataset.price || '0';
+                    const imgSrc = this.dataset.img || '';
+                    openProductDetail(name, price, imgSrc);
+
+                    const dropdown = this.closest('.dropdown-menu');
+                    if (dropdown) {
+                        const parent = dropdown.closest('.dropdown');
+                        if (parent) {
+                            const toggle = parent.querySelector('.dropdown-toggle');
+                            if (toggle) {
+                                const bsDropdown = bootstrap.Dropdown.getInstance(toggle);
+                                if (bsDropdown) bsDropdown.hide();
+                            }
+                        }
+                    }
+                });
+            });
+
+            if (detailAddToCart) {
+                detailAddToCart.addEventListener('click', function() {
+                    const product = this.dataset.product || 'Product';
+                    const price = this.dataset.price || '0';
+                    const imgSrc = detailImg.src;
+                    addToCart(product, price, imgSrc);
+                    
+                });
+            }
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    if (overlay.classList.contains('active')) {
+                        closeProductDetail();
+                    }
+                }
+            });
+
+            updateCartTotal();
+
+        })();
+    </script>
+
+</body>
+</html>
